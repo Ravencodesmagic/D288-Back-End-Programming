@@ -6,7 +6,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.data.annotation.Id;
+import jakarta.persistence.Id;
 
 import java.sql.Date;
 import java.util.Set;
@@ -48,16 +48,6 @@ public class Customer {
 
     @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL)
     protected Set<Cart> carts;
-    @jakarta.persistence.Id
-    private Long customer_id;
-
-    public void setCustomer_id(Long customer_id) {
-        this.customer_id = customer_id;
-    }
-
-    public Long getCustomer_id() {
-        return customer_id;
-    }
 
 
 }
