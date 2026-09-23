@@ -5,7 +5,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.data.annotation.Id;
 
 import java.sql.Date;
 import java.util.Set;
@@ -41,4 +40,5 @@ public class CartItem {
             inverseJoinColumns=@JoinColumn(name="excursion_id")
     )
     private Set<Excursion> excursions;
+
 }

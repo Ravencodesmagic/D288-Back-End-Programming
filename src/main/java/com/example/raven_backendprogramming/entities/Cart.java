@@ -5,7 +5,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.data.annotation.Id;
 
 import java.math.BigDecimal;
 import java.sql.Date;
@@ -25,14 +24,19 @@ public class Cart {
     @Column(name="cart_id")
     private Long id;
 
+    @Column(name="order_tracking_number")
     private String orderTrackingNumber;
+
+    @Column(name="package_price")
     private BigDecimal package_price;
+
+    @Column(name="party_size")
     private Integer party_size;
 
-    @Enumerated(EnumType.STRING)
-    private StatusType status;
-
+    @Column(name="create_date")
     private Date create_date;
+
+    @Column(name="last_update")
     private Date last_update;
 
     @ManyToOne
@@ -41,8 +45,6 @@ public class Cart {
 
     @OneToMany(mappedBy="cart", cascade=CascadeType.ALL)
     private Set<CartItem> cartItems;
-    @jakarta.persistence.Id
-    private Long cart_id;
 
     public void add(CartItem item){
         if(cartItems == null){
@@ -51,12 +53,6 @@ public class Cart {
         cartItems.add(item);
         item.setCart(this);
     }
-
-    public void setCart_id(Long cart_id) {
-        this.cart_id = cart_id;
-    }
-
-    public Long getCart_id() {
-        return cart_id;
-    }
 }
+
+

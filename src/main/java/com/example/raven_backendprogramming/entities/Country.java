@@ -5,7 +5,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.data.annotation.Id;
 
 import java.sql.Date;
 import java.util.Set;
@@ -23,7 +22,7 @@ public class Country {
     @Column(name="country_id")
     private Long id;
 
-    @Column(name="country_name")
+    @Column(name = "country")
     private String country_name;
 
     @Column(name="create_date")
@@ -34,14 +33,5 @@ public class Country {
 
     @OneToMany(mappedBy = "country")
     private Set<Division> divisions;
-    @jakarta.persistence.Id
-    private Long country_id;
 
-    public void setCountry_id(Long country_id) {
-        this.country_id = country_id;
-    }
-
-    public Long getCountry_id() {
-        return country_id;
-    }
 }

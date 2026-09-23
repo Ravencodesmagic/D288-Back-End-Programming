@@ -5,7 +5,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.data.annotation.Id;
 
 import java.math.BigDecimal;
 import java.sql.Date;
@@ -37,14 +36,5 @@ public class Excursion {
 
     @ManyToMany(mappedBy="excursions")
     private Set<CartItem> cartItems;
-    @jakarta.persistence.Id
-    private Long excursion_id;
 
-    public void setExcursion_id(Long excursion_id) {
-        this.excursion_id = excursion_id;
-    }
-
-    public Long getExcursion_id() {
-        return excursion_id;
-    }
 }
