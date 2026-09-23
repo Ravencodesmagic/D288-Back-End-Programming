@@ -35,6 +35,10 @@ public class Division {
     @JoinColumn(name="country_id")
     private Country country;
 
+    //Now Spring can expose both the relationship and the numeric ID expected by Angular
+    @Column(name = "country_id", insertable = false, updatable = false)
+    private Long country_id;
+
     @OneToMany(mappedBy = "division")
     private Set<Customer> customers;
 }

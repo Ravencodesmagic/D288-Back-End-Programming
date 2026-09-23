@@ -35,9 +35,9 @@ public class CartItem {
 
     @ManyToMany
     @JoinTable(
-            name="excursion_cartitem",
-            joinColumns=@JoinColumn(name="cart_item_id"),
-            inverseJoinColumns=@JoinColumn(name="excursion_id")
+            name = "excursion_cartitem",
+            joinColumns = @JoinColumn(name = "cart_item_id"),
+            inverseJoinColumns = @JoinColumn(name = "excursion_id")
     )
     private Set<Excursion> excursions;
 
